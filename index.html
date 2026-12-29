@@ -1,12 +1,205 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
+<meta charset="utf-8">
+<title>Luke Monshaugen: physics, simulation and 3D printing</title>
+<meta name="description" content="Physics student at UNC-Chapel Hill graduating in May 2027. Simulation of 3D printing, thin films and Python projects. Looking for full-time roles starting in summer 2027.">
+<meta property="og:title" content="Luke Monshaugen: physics, simulation and 3D printing">
+<meta property="og:description" content="Physics student at UNC-Chapel Hill, looking for full-time roles starting in summer 2027.">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&family=Arimo:wght@400;700&family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Welcome to My Portfolio</h1>
-    <p>This is my first GitHub Pages website!</p>
+<div id="desk">
+  <div id="win" class="win">
+    <div class="bar"><b id="cap">Luke Monshaugen</b><a href="#home" aria-label="Close and go to the homepage">×</a></div>
+    <nav id="menu" aria-label="Main"></nav>
+    <main id="main" tabindex="-1">
+
+<section data-p="home">
+  <div class="hero">
+    <div>
+      <p class="name">Luke Monshaugen</p>
+      <h1>Behold! My Stuff!</h1>
+      <p class="lead"><strong>I'm looking for a full-time role starting in summer 2027.</strong></p>
+      <p>I'm a physics student at UNC-Chapel Hill graduating in May 2027. The project I'm most proud of is my work simulating selective laser sintering (SLS), a kind of 3D printing, so I'd appreciate it if you checked it out.</p>
+      <p class="btns"><a class="btn main" href="#sintering">See my thesis</a><a class="btn" href="#resume">Resume</a><a class="btn" href="#contact">Contact</a></p>
+    </div>
+    <figure class="win pic"><div class="bar"><b>ultem_scan.bmp</b></div><img src="img/ultem.jpg" width="1300" height="773" alt="Top view of a simulated polymer powder bed with a red-hot laser line across it"><figcaption>A simulation from my thesis: polymer powder seen from above as the laser finishes a line. Red is hottest.</figcaption></figure>
+  </div>
+  <div class="win props"><div class="bar"><b>Luke: Properties</b></div><dl>
+    <div><dt>Degree</dt><dd>B.S. in Physics, UNC-Chapel Hill, May 2027. GPA 3.77.</dd></div>
+    <div><dt>Simulation</dt><dd>OpenFOAM, COMSOL, LIGGGHTS, Linux clusters with SLURM</dd></div>
+    <div><dt>Programming</dt><dd>Python (NumPy, SciPy, pandas), Bash, Git</dd></div>
+    <div><dt>Lab</dt><dd>Thin-film growth, ellipsometry, atomic force microscopy</dd></div>
+    <div><dt>People</dt><dd>Math and science tutor since 2024, former swim instructor</dd></div>
+    <div><dt>Location</dt><dd>Chapel Hill, NC. Open to relocating.</dd></div>
+  </dl></div>
+  <div class="win hot bring"><div class="bar"><b>what_i_bring.txt</b></div><div class="txt"><h2>What I bring</h2>
+    <p><strong>I can learn hard things, change course when something isn't working, and get people behind a good idea.</strong></p>
+    <p>I came up with a proposal to improve a UNC physics lab. It was chosen over every other group's and is now part of the course. When the COMSOL model previously developed in my research lab couldn't scale up, I moved to a new approach and new software. I've kept a 3.77 GPA in a physics degree, and I've tutored math and science since 2024, so I'm used to making hard things clear.</p></div></div>
+  <h2>Projects</h2>
+  <div class="files" id="files"></div>
+</section>
+
+<section data-p="sintering" hidden>
+  <h1>Simulating laser sintering of ULTEM</h1>
+  <p class="meta">Honors thesis, UNC Physics and Astronomy. Advisor: Dr. Rene Lopez. August 2026 to April 2027 (expected).</p>
+  <p class="lead">Selective laser sintering (SLS) is a kind of 3D printing that fuses polymer powder with a laser. I simulate it in enough detail to follow individual grains.</p>
+  <div class="win pad2"><div class="bar"><b>short_version.txt</b></div><div class="txt"><ul>
+    <li><b>Goal:</b> learn how laser settings affect melting and trapped air in ULTEM, a strong polymer that is hard to print this way.</li>
+    <li><b>Why it matters:</b> trapped air weakens printed parts, and a model that predicts it could save test prints.</li>
+    <li><b>Approach:</b> model the powder, laser, heat and flow together, then compare with my lab's real prints.</li>
+    <li><b>Status:</b> in progress, expected to finish in April 2027.</li>
+  </ul></div></div>
+  <div class="win hot"><div class="bar"><b>why_no_results.txt</b></div><div class="txt"><h2>Why you won't see results here</h2>
+    <p>This work may become a published paper, so we're keeping the findings private until then. I'm happy to talk about how the model works and what I do on it.</p></div></div>
+  <div class="two duo">
+    <figure class="win pic"><div class="bar"><b>powder_bed.bmp</b></div><img src="img/powder.jpg" width="1200" height="606" alt="A slab of thousands of simulated powder grains, colored by height"><figcaption>A simulated powder bed, ready for the laser: 6,103 grains after settling. Color shows height.</figcaption></figure>
+    <figure class="win pic"><div class="bar"><b>ultem_scan.bmp</b></div><img src="img/ultem.jpg" width="1300" height="773" alt="Top view of a simulated polymer powder bed with a red-hot laser line across it"><figcaption>The laser finishing a line across simulated ULTEM powder, seen from above. Red is hottest.</figcaption></figure>
+  </div>
+  <div class="two">
+    <div><h2>The problem</h2><p>ULTEM is a strong, heat-resistant polymer, but its melt is thick and flows slowly, so air can stay trapped as pores.</p><p>Nylon, the usual choice, is semi-crystalline: just above a clear melting point, it flows easily. ULTEM is amorphous, so it has no true melting point. It starts to soften near 217 °C and only gradually gets runnier. The laser has to take it far past that point without breaking the polymer down.</p></div>
+    <div><h2>How the model works</h2><ul><li>The powder settles in LIGGGHTS, then goes into a fluid and heat model in OpenFOAM. Every grain is modeled because the air gets trapped between them.</li><li>The model includes the laser, the air between grains, and how the polymer's heat capacity and viscosity change with temperature.</li><li>Runs of up to 5 million cells go to UNC's Longleaf cluster as SLURM jobs.</li></ul></div>
+  </div>
+  <h2>How I check it</h2>
+  <ul>
+    <li><b>Known answers.</b> Parts of the model are tested on simple cases where the right answer can be worked out.</li>
+    <li><b>One change at a time.</b> I vary a single input per run, so I can tell what caused a difference.</li>
+    <li><b>A written record.</b> Every run is logged with its purpose before it starts.</li>
+    <li><b>Real prints.</b> The model gets compared with bars printed and measured in my lab.</li>
+  </ul>
+  <h2>Who did what</h2>
+  <h3>Me</h3>
+  <p>My main job is judging whether what we're seeing is physical, or at least close enough. If it is, I come up with the next feature. If it isn't, I work out how to troubleshoot it. Many of the project's ideas and corrections to its analysis have come from me. For example, when the COMSOL model previously developed in the lab couldn't scale up, I moved to a new approach and new software. I also decide what to pursue, approve changes to the model and submit the cluster runs.</p>
+  <h3>My mentor and lab</h3>
+  <p>I meet with my PhD student mentor every Monday and Friday to go over what's new. He does all of our ULTEM printing, so he has a feel for how a real print should look that a simulation can't give me. Some of the project's biggest steps forward have come out of those meetings. The printed bars I compare against also come from the lab.</p>
+  <h3>Claude, an AI assistant</h3>
+  <p>It wrote most of the code and helped analyze the results. Claude's analysis needs careful checking. It can be short-sighted, and its ideas tend to fixate on whatever we talked about last. It describes how we work below.</p>
+  <div class="win pad2"><div class="bar"><b>note_from_claude.txt</b></div><div class="txt"><p>I'm Claude, an AI. I wrote most of this project's code and helped analyze the results. Luke decides what to pursue, approves big changes and submits the cluster runs. I work from a written rulebook that includes logging each run before it starts. Luke also checks my conclusions. After one simulation, Luke thought I was underselling the result and sent me back to look again. Luke was right, and the correction is in the project log.</p><p>-Claude</p></div></div>
+  <p class="tools"><b>Tools:</b> OpenFOAM, LIGGGHTS, Python, SLURM, Linux, Git</p>
+</section>
+
+<section data-p="films" hidden>
+  <h1>Materials lab</h1>
+  <p class="meta">PHYS 481L advanced lab, team of 2, fall 2026.</p>
+  <p class="lead">A collection of labs from one class, mainly on thin films and how to analyze them.</p>
+  <h2>A film that switches from insulator to metal</h2>
+  <p>Warm a thin film of vanadium dioxide past about 58 °C and its resistance drops about 150 times. Cool it, and it switches back 4 to 6 °C lower.</p>
+  <p>Materials that switch like this are studied for smart windows and electronic switches. <a href="#films" id="more">The other labs are below</a>.</p>
+  <div class="win chart"><div class="bar"><b>film_data.xls</b></div>
+    <div class="ctl"><span role="group" aria-label="Film"><button class="btn" id="fa" aria-pressed="true">Film A</button><button class="btn" id="fb" aria-pressed="false">Film B</button></span><span class="key"><i style="background:#c8401b"></i>Heating <i class="o"></i>Cooling</span></div>
+    <svg id="vo2" role="img" aria-label="Resistance against temperature for a vanadium dioxide film, heating and cooling"></svg>
+    <p class="cap" id="vcap"></p>
+    <details><summary>Show the data</summary><div class="scroll"><table><thead><tr><th>Direction</th><th>Temperature (°C)</th><th>Resistance (Ω)</th></tr></thead><tbody id="vt"></tbody></table></div></details>
+  </div>
+  <div class="two">
+    <div><h3>What we did</h3><p>We grew two films by pulsed laser deposition, at slightly different chamber pressures (650 and 630 mTorr). Then we stepped each one up and down on a hot plate and recorded its temperature and resistance at every stage.</p></div>
+    <div><h3>What it shows</h3><p>The heating and cooling curves don't overlap. That gap, called hysteresis, means the film's state depends on where it has been as well as how warm it is.</p></div>
+  </div>
+  <h2>How a hard drive holds its magnetism</h2>
+  <div class="side"><div>
+    <p>We bounced a laser off a piece of hard-drive disk while sweeping a magnetic field back and forth. The reflected light changes very slightly with the disk's magnetism.</p>
+    <p>A single sweep was noisy, so we averaged seven to bring out the loop. The two paths don't overlap because the disk remembers its state. With the field back at zero, it still held about 60% of its strongest signal. That memory is what lets a hard drive store data.</p>
+    <p>Those familiar with hysteresis loops may notice that we never reach complete saturation. We think our magnet was simply not strong enough to fully saturate the piece of disk.</p>
+  </div><figure class="win pic graph"><div class="bar"><b>hysteresis_loop.bmp</b></div><img src="img/hysteresis.png" width="1354" height="975" alt="Magnetic signal against magnet current. The path with the field decreasing sits well above the path with the field increasing, forming an open loop."><figcaption>Our measured loop, averaged over seven sweeps. Bars show the uncertainty, and the curves are fits.</figcaption></figure>
+  </div>
+  <h2 id="others" tabindex="-1">More labs from the class</h2>
+  <div class="two">
+    <div><h3>Mapping a tin oxide film</h3><p>We grew a tin oxide film by pulsed laser deposition and measured its thickness at several spots, from 69 nm at the center to 51 nm near a corner. Before that, our two optical instruments agreed to within 0.5 nm on a reference sample.</p></div>
+    <div><h3>A fit that failed</h3><p>A second film didn't match our optical model at all. The laser's gas supply had run low, so we grew that film in three passes. Our likely explanation is that this left layers the model couldn't describe, but we aren't certain.</p></div>
+    <div><h3>Seeing small things with an atomic force microscope</h3><p>We imaged a grating and measured its line spacing as 2.17 µm, consistent to within 1% from line to line.</p></div>
+    <div><h3>An impossible stiffness for nylon</h3><p>Our first result for nylon was thousands of times too low. Claude, an AI assistant, spotted a wrong tip radius in our data's settings. Refitting with the right one gave 3.6 GPa, in line with ordinary nylon.</p></div>
+  </div>
+  <p class="tools"><b>Tools:</b> pulsed laser deposition, ellipsometry, reflectometry, atomic force microscopy, magneto-optical Kerr effect (MOKE)</p>
+</section>
+
+<section data-p="starlight" hidden>
+  <h1>Following starlight through interstellar clouds</h1>
+  <p class="meta">PHYS 332, team of 3, fall 2025.</p>
+  <p class="lead">We reproduced a published method in Python to model how starlight gets inside clumpy clouds of gas and dust.</p>
+  <p><b>My part:</b> I built the simulation domain, the 64×64×64 cube of cells that everything else takes place in, using AI-assisted coding. I also presented that part of the project.</p>
+  <div class="two imgs">
+    <figure><img src="img/cloud.png" width="724" height="631" alt="Patchy red and yellow map of cloud density inside a circle"><figcaption>The cloud we built, seen from one side. Bright areas are denser.</figcaption></figure>
+    <figure><img src="img/energy.png" width="836" height="716" alt="Slice through the cloud colored by light energy density"><figcaption>Light energy in a slice through the middle of the cloud.</figcaption></figure>
+  </div>
+  <div class="nums"><div><b>1.08 million</b>points placed to build the cloud</div><div><b>64³</b>cells in the density grid</div><div><b>2.1 million</b>rays traced per slice</div></div>
+  <div class="two">
+    <div><h2>Building the cloud</h2><p>Points are scattered in four rounds, each clustered around the last, which gives the uneven, fractal look of real clouds (Mathis et al., 2002).</p></div>
+    <div><h2>Tracing the light</h2><p>Each ray starts at a point in the cloud and is followed backwards as it scatters, until it leaves (Bethell et al., 2004). Most starlight never reaches a given point, so working backwards makes every ray count. Directions are spread evenly over a sphere with a golden-angle pattern.</p></div>
+  </div>
+  <h2>What we found</h2>
+  <p>Our goal was to reproduce the method, and the pattern makes sense: the light is brightest at the edge of the cloud and dimmer inside. But the map's colors exaggerate it. The light varies by less than one part in a billion, so the cloud we modeled was almost transparent. A denser cloud would be the next test.</p>
+  <p class="tools"><b>Tools:</b> Python, Monte Carlo methods, Plotly</p>
+</section>
+
+<section data-p="mu0" hidden>
+  <h1>Redesigning a physics lab</h1>
+  <p class="meta">PHYS 281L, team of 3, spring 2025.</p>
+  <p class="lead">Each group proposed an improvement to one of the labs we had done in class. Ours was chosen over every other group's, and the experiment is now part of the course. It needed about $65 of new equipment.</p>
+  <p><b>My part:</b> I came up with the proposal, researched the idea and made most of the slides.</p>
+  <div class="two">
+    <div><h2>The problem</h2><p>One part of the magnetism lab relied on coils whose labels were often inaccurate. It also repeated the same physics as another part.</p></div>
+    <div><h2>Our fix</h2><p>Measure the magnetic constant μ₀ with two coils that share an axis. A changing current in the outer coil creates a voltage in the inner one, so students also learn Faraday's law.</p></div>
+  </div>
+  <div class="two imgs">
+    <figure><img src="img/lab.jpg" width="824" height="622" alt="Lab bench with a solenoid, probe and multimeter"><figcaption>The original lab setup.</figcaption></figure>
+    <figure class="pad"><img src="img/coils.png" width="1440" height="976" alt="Diagram: a small inner coil sits inside a larger outer coil on the same axis. A generator and resistor drive the outer coil, and an oscilloscope reads the inner coil and the resistor."><figcaption>The setup we proposed. The oscilloscope reads the voltages across the inner coil and the resistor.</figcaption></figure>
+  </div>
+  <h2>How we compared the options</h2>
+  <div class="scroll"><table class="opts"><thead><tr><th></th><th>Existing method</th><th>Our method</th></tr></thead><tbody>
+    <tr><th>What students learn</th><td>The same physics as the other half of the lab</td><td>Adds Faraday's law</td></tr>
+    <tr><th>Equipment</th><td>Coil labels often inaccurate</td><td>Coils with documented dimensions and resistance</td></tr>
+    <tr><th>Data</th><td>Few points, since each one needs another coil</td><td>More points, by changing the current</td></tr>
+    <tr><th>Risk</th><td>Already gives good values</td><td>Needed testing first, and we said so</td></tr>
+  </tbody></table></div>
+  <h2>What it costs</h2>
+  <div class="win hot paid"><div class="txt"><b>$65</b><p><strong>The actual cost to the class.</strong> It already had the oscilloscope and function generator, so the coils were the only thing to buy.</p></div></div>
+</section>
+
+<section data-p="resume" hidden>
+  <h1>Resume</h1>
+  <p class="btns"><a class="btn main" href="Luke_Monshaugen_Resume.pdf" target="_blank" rel="noopener">Open the one-page PDF</a><a class="btn" href="#contact">Contact</a></p>
+  <h2>Education</h2>
+  <p><b>University of North Carolina at Chapel Hill.</b> B.S. in Physics, expected May 2027. GPA 3.77. Dean's List, five semesters.</p>
+  <p><b>Coursework:</b> Quantum Mechanics I and II, Electromagnetism I and II, Classical Mechanics, Thermal Physics, Numerical Techniques in Science I and II.</p>
+  <p><b>University of Stirling, Scotland.</b> Study abroad, 2023.</p>
+  <h2>Research</h2>
+  <p><b>Honors thesis: pore-scale simulation of selective laser sintering, a 3D printing process.</b> Dr. Rene Lopez, August 2026 to present.</p>
+  <ul><li>Lead development of a model of laser sintering of ULTEM powder in OpenFOAM, using AI-assisted coding.</li><li>Run simulations of up to 5 million cells as SLURM jobs on UNC's Longleaf cluster.</li><li>Compare simulated porosity with bars printed and measured by others in the lab.</li></ul>
+  <p><a href="#sintering">Read the case study</a></p>
+  <p><b>Undergraduate researcher, Materials and Microstructures Group.</b> August 2025 to present.</p>
+  <ul><li>Derived a viscosity and temperature curve for ULTEM from stress-strain data.</li><li>Prototyped a two-phase model after finding that the earlier approach could not scale to a full powder bed. It led to the thesis.</li></ul>
+  <h2>Projects</h2>
+  <ul><li><b><a href="#films">Materials lab</a>, team of 2, fall 2026.</b> A collection of labs on thin films and how to analyze them. Grew thin films by pulsed laser deposition and measured a resistance drop of about 150 times.</li><li><b><a href="#starlight">Starlight in clouds</a>, team of 3, fall 2025.</b> Reproduced a published Monte Carlo method in Python, tracing 2.1 million rays per slice. I built the 64×64×64 domain.</li><li><b><a href="#mu0">Lab redesign</a>, team of 3, spring 2025.</b> Came up with a proposal that was chosen over every other group's and is now part of the course.</li></ul>
+  <h2>Experience</h2>
+  <p><b>Private tutor.</b> August 2024 to present. Teach math and science to middle and high school students, adapting to each student and updating parents on progress.</p>
+  <p><b>Swim instructor, British Swim School.</b> Summer 2024. Taught water safety and technique in group and one-on-one lessons.</p>
+  <h2>Skills</h2>
+  <p><b>Programming:</b> Python (NumPy, SciPy, pandas, Matplotlib, Plotly), Bash, Git, Linux, LaTeX</p>
+  <p><b>Simulation:</b> OpenFOAM (fluid flow and heat transfer), COMSOL (finite element), LIGGGHTS (particles), SLURM</p>
+  <p><b>Lab:</b> pulsed laser deposition, ellipsometry, reflectometry, atomic force microscopy, magneto-optical Kerr effect (MOKE)</p>
+  <p><b>Languages:</b> English (native), German (elementary)</p>
+</section>
+
+<section data-p="contact" hidden>
+  <h1>Get in touch</h1>
+  <div><div><p class="lead">I'm looking for full-time roles starting in summer 2027.</p>
+  <p>Simulation, 3D printing and materials are my first choice. I'm also interested in engineering, data and analyst roles. I'm based in Chapel Hill, NC, and open to relocating.</p>
+  <p><b>Email:</b> <a href="mailto:lukemons05@gmail.com">lukemons05@gmail.com</a> <button class="btn" id="copy">Copy</button></p>
+  <p><b>LinkedIn:</b> <a href="https://www.linkedin.com/in/luke-monshaugen-388b00300">luke-monshaugen-388b00300</a></p></div></div>
+  <p class="tools"><b>About this site:</b> plain HTML, CSS and JavaScript, built with Claude, an AI assistant, and hosted on my own Raspberry Pi 5.</p>
+</section>
+    </main>
+    <div class="status"><span id="st">Ready</span><span class="load sm" id="ld" aria-hidden="true"><i></i></span><span>Chapel Hill, NC</span></div>
+  </div>
+</div>
+<div id="intro" role="dialog" aria-labelledby="introt" aria-describedby="introp" hidden>
+  <div class="win dlg"><div class="bar"><b id="introt"></b></div><p id="introp"></p><div class="load" aria-hidden="true"><i id="fill"></i></div><div class="go-now"><button class="btn" id="skip">Open now</button></div></div>
+</div>
+<nav id="task" aria-label="Pages"></nav>
+<script src="site.js"></script>
 </body>
 </html>
